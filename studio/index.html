@@ -717,6 +717,40 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var
 .mkhero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .mkbrand{display:flex;align-items:center;gap:12px}
 .mkbrand b{display:block;font-size:18px;font-weight:900}
+/* Magnific */
+.mggen{background:linear-gradient(135deg,#1C1B1A,#3A2F2A);color:#fff;border-color:transparent}
+.mgic{background:linear-gradient(135deg,#1C1B1A,#E0301E)}
+.mgtitle{font-size:15px}
+.mgwrap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:16px;align-items:start}
+.mgform h4{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.mgform h4:first-child{margin-top:0}
+.mgchips{display:flex;flex-wrap:wrap;gap:6px}
+.mgform textarea,.mgform select{width:100%;background:var(--sunk);border:1px solid transparent;border-radius:8px;padding:8px 10px;outline:none;color:var(--ink);font:inherit;resize:vertical}
+.mgrow{display:grid;grid-template-columns:1.3fr 1fr .7fr;gap:8px;margin-top:14px}
+.mgrow label{display:flex;flex-direction:column;gap:4px}
+.mggo{width:100%;justify-content:center;margin-top:16px;padding:11px}
+.mgprompt{margin-top:10px}.mgprompt summary{cursor:pointer}
+.mgout{min-width:0}
+.mgresgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mgresgrid.sm{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.mgres{position:relative;border-radius:12px;overflow:hidden;background:var(--sunk);border:1px solid var(--line)}
+.mgres img{width:100%;height:100%;object-fit:cover;display:block}
+.mgres.run{background:linear-gradient(110deg,var(--sunk) 30%,var(--surface) 50%,var(--sunk) 70%);background-size:250% 100%;animation:mgsh 1.6s linear infinite}
+@keyframes mgsh{to{background-position:-150% 0}}
+.mgwait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--ink2);text-align:center;padding:16px}
+.mgwait.err{color:var(--hanko);background:var(--surface)}
+.mgspin{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--hanko);animation:mgsp .8s linear infinite;display:inline-block}
+.mgspin.sm{width:12px;height:12px;border-width:2px;border-top-color:#fff;margin-right:6px;vertical-align:-1px}
+@keyframes mgsp{to{transform:rotate(360deg)}}
+.mgbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .15s}
+.mgbar .fine{color:#fff}
+.mgres:hover .mgbar,.mgres:focus-within .mgbar{opacity:1}
+@media (hover:none){.mgbar{opacity:1}}
+.mgempty{border:1.5px dashed var(--line);border-radius:14px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink3);text-align:center;padding:24px}
+.mgempty b{color:var(--ink)}
+.mgbig{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:6px}
+.mgh{margin:20px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+@media (max-width:860px){.mgwrap{grid-template-columns:1fr}}
 .mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .mkcard{border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
 .mkcard:hover{border-color:var(--ink3);transform:translateY(-2px)}
@@ -1046,14 +1080,14 @@ const seedTpl = () => [
 
 let S = { tasks:load("tasks")||[], view:"board", scope:"all", client:null, prio:null, q:"", page:"today",
   conns: {}, calOff:0, finOff:0, openId:null, justDone:null,
-  templates: load("templates")||[], quotes: load("quotes")||[], clients: load("clientsList")||(load("tasks")?Object.assign({},CLIENTS,load("extraClients")||{}):{"Ogura Studio":"#E0301E"}), quoteId:null, groups: load("groups")||[], groupId:null, tools: load("tools")||{}, pads: load("pads")||[], mocks: load("mocks")||[], trello: load("trello")||{key:"",token:"",member:null,boards:[],board:"",map:{}}, cloud: load("cloud")||{on:false,version:0,lastSync:null,site:"",device:"",email:""}, briefs: load("briefs")||BRIEF_DEFAULTS(), auto: load("auto")||{backup:false,folder:"",lastAt:null,remind:true,time:"09:00",lastSummary:null,login:false}, profile: load("profile")||{name:"Akio Ogura",role:"Designer",phone:"",email:"",insta:"@_akioogura_",site:"behance.net/akioogura_psd",photo:""}, hide: !!load("hide"), extraClients: load("extraClients")||{}, clientInfo: load("clients")||{}, daylog: load("daylog")||{}, timer: load("timer"), summary:null };
+  templates: load("templates")||[], quotes: load("quotes")||[], clients: load("clientsList")||(load("tasks")?Object.assign({},CLIENTS,load("extraClients")||{}):{"Ogura Studio":"#E0301E"}), quoteId:null, groups: load("groups")||[], groupId:null, tools: load("tools")||{}, pads: load("pads")||[], mocks: load("mocks")||[], trello: load("trello")||{key:"",token:"",member:null,boards:[],board:"",map:{}}, mag: Object.assign(magDefaults(),load("mag")||{}), cloud: load("cloud")||{on:false,version:0,lastSync:null,site:"",device:"",email:""}, briefs: load("briefs")||BRIEF_DEFAULTS(), auto: load("auto")||{backup:false,folder:"",lastAt:null,remind:true,time:"09:00",lastSummary:null,login:false}, profile: load("profile")||{name:"Akio Ogura",role:"Designer",phone:"",email:"",insta:"@_akioogura_",site:"behance.net/akioogura_psd",photo:""}, hide: !!load("hide"), extraClients: load("extraClients")||{}, clientInfo: load("clients")||{}, daylog: load("daylog")||{}, timer: load("timer"), summary:null };
 
 const DEMO_CLIENTS=Object.assign({},CLIENTS);
 for(const k in CLIENTS) delete CLIENTS[k]; Object.assign(CLIENTS,S.clients); S.clients=CLIENTS;
 function load(k){ try{ const v=localStorage.getItem("ogura."+k); return v?JSON.parse(v):null }catch(e){ return null } }
 function save(){ try{
   const w=(k,v)=>localStorage.setItem("ogura."+k,JSON.stringify(v));
-  w("tasks",S.tasks); w("conns",S.conns); w("notes",S.notes||[]); w("templates",S.templates); w("clients",S.clientInfo); w("daylog",S.daylog); w("quotes",S.quotes); w("groups",S.groups); w("briefs",S.briefs); w("tools",S.tools); w("cloud",S.cloud); w("pads",S.pads); w("mocks",S.mocks); w("trello",S.trello); w("auto",S.auto); w("profile",S.profile); w("clientsList",CLIENTS); w("hide",S.hide); w("extraClients",S.extraClients);
+  w("tasks",S.tasks); w("conns",S.conns); w("notes",S.notes||[]); w("templates",S.templates); w("clients",S.clientInfo); w("daylog",S.daylog); w("quotes",S.quotes); w("groups",S.groups); w("briefs",S.briefs); w("tools",S.tools); w("cloud",S.cloud); w("pads",S.pads); w("mocks",S.mocks); w("trello",S.trello); w("mag",S.mag); w("auto",S.auto); w("profile",S.profile); w("clientsList",CLIENTS); w("hide",S.hide); w("extraClients",S.extraClients);
   if(S.timer) w("timer",S.timer); else localStorage.removeItem("ogura.timer");
   try{ cloudDirty(); }catch(e){}
   return true; }catch(e){ return false } }
@@ -2723,7 +2757,8 @@ const BUILTINS={
 };
 function builtinCanvas(key,layer){ const id=key+":"+layer; if(MK.builtins[id]) return MK.builtins[id]; const b=BUILTINS[key]; const c=document.createElement("canvas"); c.width=b.w; c.height=b.h;
   const g=c.getContext("2d"); if(layer==="base") b.draw(g,b.w,b.h,b.areas()); else if(b.overlay) b.overlay(g,b.w,b.h); else return null; MK.builtins[id]=c; return c; }
-function seedMocks(){ if(S.mocks&&S.mocks.length) return; S.mocks=Object.entries(BUILTINS).map(([k,b])=>({id:"mk-"+k,builtin:k,name:b.name,w:b.w,h:b.h,shade:b.shade,
+function seedMocks(){ S.mocks=(S.mocks||[]).filter(t=>!t.builtin); }
+function seedMocksOld(){ if(S.mocks&&S.mocks.length) return; S.mocks=Object.entries(BUILTINS).map(([k,b])=>({id:"mk-"+k,builtin:k,name:b.name,w:b.w,h:b.h,shade:b.shade,
   areas:b.areas().map(pts=>({pts,fit:"contain",margin:.12,bg:"#FFFFFF",transp:true}))})); }
 async function mkArt(tpl,i){ const k=`mockart:${tpl.id}:${i}`; if(MK.imgs[k]!==undefined) return MK.imgs[k]; const u=await mediaGet(k); MK.imgs[k]=await loadImg(u); return MK.imgs[k]; }
 async function mkCompose(tpl,W,preview){
@@ -2739,12 +2774,14 @@ async function mkCompose(tpl,W,preview){
 async function mkThumbs(){ for(const t of S.mocks){ const el=document.querySelector(`[data-mkthumb="${t.id}"]`); if(!el) continue; const c=await mkCompose(t,420,false); el.src=c.toDataURL("image/jpeg",.8); } }
 function renderMocks(){
   seedMocks();
+  if(MAG.gen) return renderMagGen();
   if(MK.edit&&S.mocks.some(t=>t.id===MK.edit)) return renderMockEditor();
   MK.edit=null;
   $("#content").innerHTML=`<div class="mkhero"><div class="mkbrand"><span class="seal" style="width:26px;height:36px;font-size:9px">オグラ</span><div><b>Ogura Studio Mockups</b><span class="fine">Aplique a arte em cena, com perspectiva, luz e sombra. Tudo fica no seu Mac.</span></div></div>
-      <label class="btn">${ico("plus",14)}Novo modelo com sua foto<input type="file" accept="image/*" id="mkNewFile" hidden></label></div>
-    <div class="mkgrid">${S.mocks.map(t=>`<button class="mkcard" data-mkopen="${t.id}"><img data-mkthumb="${t.id}" alt=""><span><b>${esc(t.name)}</b><span class="fine">${t.builtin?"Modelo pronto":"Sua foto"} · ${t.areas.length} área${t.areas.length>1?"s":""}</span></span></button>`).join("")}</div>
-    <p class="fine" style="margin-top:14px">Dica: exporte do Photoshop a foto do seu mockup sem a arte (só a cena) em PNG ou JPG. Depois é só marcar os 4 cantos da área onde a arte entra.</p>`;
+      ${S.mocks.length?`<button class="btn mggen" id="mkGen">${ico("spark",14)}Gerar cena com Magnific</button>`:""}</div>
+    ${S.mocks.length?"":`<div class="mgempty"><span class="ic sm mgic mgbig">${ico("spark",22)}</span><b>Crie seu primeiro mockup</b><span class="fine">O Magnific gera a foto da cena com o objeto em branco e o estúdio aplica a sua arte original por cima.</span><button class="btn mggen" id="mkGen" style="margin-top:8px">${ico("spark",14)}Gerar cena com Magnific</button></div>`}
+    <div class="mkgrid">${S.mocks.map(t=>`<button class="mkcard" data-mkopen="${t.id}"><img data-mkthumb="${t.id}" alt=""><span><b>${esc(t.name)}</b><span class="fine">${t.builtin?"Modelo pronto":t.src==="magnific"?"Cena Magnific":"Sua foto"} · ${t.areas.length} área${t.areas.length>1?"s":""}</span></span></button>`).join("")}</div>
+    ${S.mocks.length?`<p class="fine" style="margin-top:14px">Suas cenas ficam aqui para reusar com qualquer cliente, sem gastar créditos de novo.</p>`:""}`;
   mkThumbs();
 }
 function renderMockEditor(){
@@ -2753,7 +2790,7 @@ function renderMockEditor(){
   $("#content").innerHTML=`<div class="qbar"><button class="btn ghost" id="mkBack">${ico("arrowleft",14)}Mockups</button>
       <input class="mkname" id="mkName" value="${esc(t.name)}" aria-label="Nome do modelo"><span style="flex:1"></span>
       <select id="mkClient" class="gsel" aria-label="Cliente"><option value="">Salvar em qual cliente?</option>${Object.keys(CLIENTS).map(c=>`<option ${t.client===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
-      <button class="btn ghost" id="mkSaveRef">${ico("image",14)}Salvar nas Referências</button><button class="btn" id="mkExport">${ico("folder",14)}Exportar PNG</button></div>
+      <button class="btn ghost" id="mkSaveRef">${ico("image",14)}Salvar nas Referências</button>${S.mag.key?`<button class="btn ghost" id="mkExport">${ico("folder",14)}Exportar PNG</button><button class="btn" id="mkUp" title="Amplia o mockup pronto com o Magnific (gasta créditos)">${ico("spark",14)}Exportar em 4K</button>`:`<button class="btn" id="mkExport">${ico("folder",14)}Exportar PNG</button>`}</div>
   <div class="mkwrap"><div class="mkstage" id="mkStage"><canvas id="mkCv"></canvas><div class="mkhandles" id="mkH"></div></div>
     <aside class="panel mkside">
       <div class="mktabs">${t.areas.map((x,i)=>`<button class="chip ${i===MK.sel?"on":""}" data-mkarea="${i}">Área ${i+1}</button>`).join("")}${t.builtin?"":`<button class="chip" id="mkAddArea">+ Área</button>`}</div>
@@ -2801,6 +2838,174 @@ async function mkNewFromFile(f){
 }
 async function mkSetArt(src){ const t=S.mocks.find(x=>x.id===MK.edit), k=`mockart:${t.id}:${MK.sel}`; await IDB.set(k,src); MEDIA[k]=src; MK.imgs[k]=await loadImg(src); mkPreview(); }
 async function mkOutput(){ const t=S.mocks.find(x=>x.id===MK.edit); toast("Gerando em alta resolução…"); return {t,c:await mkCompose(t,Math.min(t.w,3200),false)}; }
+/* ---------- Magnific: gerar cenas de mockup e ampliar em 4K ---------- */
+const MAGAPI="https://api.magnific.com/v1/ai";
+const MAG={gen:false,jobs:[],busyUp:false,conn:false};
+const MAG_PRESETS={
+  card:{name:"Cartão de visita",areas:2,ar:"standard_3_2",p:"two blank business cards lying on the surface, one slightly overlapping the other, three-quarter top view"},
+  flyer:{name:"Flyer / folheto",areas:1,ar:"standard_3_2",p:"a single blank A5 flyer sheet lying on the surface, slight angle, top view"},
+  poster:{name:"Cartaz na parede",areas:1,ar:"standard_3_2",p:"a large blank poster hanging on the wall, straight front view, thin shadow around the paper"},
+  frame:{name:"Quadro com moldura",areas:1,ar:"classic_4_3",p:"a blank artwork in a thin wooden frame leaning against the wall on a shelf"},
+  bag:{name:"Sacola de papel",areas:1,ar:"portrait_2_3",p:"a blank paper shopping bag with handles standing upright, front face facing the camera"},
+  box:{name:"Caixa / embalagem",areas:1,ar:"classic_4_3",p:"a blank rectangular product box standing on the surface, front face clearly visible"},
+  shirt:{name:"Camiseta",areas:1,ar:"social_post_4_5",p:"a blank t-shirt laid flat, front view, natural soft fabric folds, chest area smooth"},
+  mug:{name:"Caneca",areas:1,ar:"classic_4_3",p:"a blank ceramic coffee mug, side view with the handle on the right, smooth front surface"},
+  can:{name:"Lata",areas:1,ar:"portrait_2_3",p:"a blank aluminium beverage can standing on the surface, front view, label area facing the camera"},
+  billboard:{name:"Outdoor",areas:1,ar:"widescreen_16_9",p:"a large blank roadside billboard, slight angle, clear sky"},
+  store:{name:"Fachada / placa",areas:1,ar:"widescreen_16_9",p:"a small shop storefront with a blank rectangular sign above the entrance, straight front view"},
+  phone:{name:"Celular na mão",areas:1,ar:"traditional_3_4",p:"a hand holding a modern smartphone with a blank plain white screen, screen facing the camera"},
+  mag:{name:"Revista aberta",areas:2,ar:"standard_3_2",p:"an open magazine lying flat with two blank pages, top view"},
+  kit:{name:"Kit papelaria",areas:3,ar:"standard_3_2",p:"a stationery set of a blank letterhead sheet, a blank envelope and a blank business card neatly arranged, top view"},
+  free:{name:"Do meu jeito",areas:1,ar:"standard_3_2",p:""}
+};
+const MAG_COLOR={white:["Branco","plain white"],off:["Off-white","off-white cream"],kraft:["Kraft","natural brown kraft"],black:["Preto","matte black"]};
+const MAG_AMB={estudio:["Estúdio clean","a seamless neutral studio backdrop"],madeira:["Madeira","a warm oak wooden table"],concreto:["Concreto","a raw grey concrete surface"],marmore:["Mármore","a white marble surface"],papel:["Papel texturizado","a textured paper backdrop"],rua:["Rua / cidade","an urban street outdoors"],natureza:["Natureza","an outdoor setting with plants and greenery"]};
+const MAG_LIGHT={suave:["Luz natural suave","soft diffused natural daylight"],sol:["Sol com sombras","hard direct sunlight casting crisp shadows"],tarde:["Fim de tarde","warm golden hour light"],softbox:["Luz de estúdio","professional softbox studio lighting"]};
+const MAG_AR={standard_3_2:"Paisagem 3:2",widescreen_16_9:"Wide 16:9",square_1_1:"Quadrado",social_post_4_5:"Vertical 4:5",portrait_2_3:"Retrato 2:3",social_story_9_16:"Story 9:16"};
+function magDefaults(){ return {key:"",preset:"card",color:"white",amb:"madeira",light:"suave",extra:"",ar:"standard_3_2",model:"realism",res:"2k",n:2,recent:[]}; }
+function magPrompt(){ const m=S.mag, P=MAG_PRESETS[m.preset]||MAG_PRESETS.free, col=(MAG_COLOR[m.color]||MAG_COLOR.white)[1];
+  return [`Professional product mockup photograph.`, P.p?P.p.replace(/\bblank\b/,`blank ${col}`)+".":"", m.extra?m.extra.trim()+".":"",
+    `Setting: ${(MAG_AMB[m.amb]||MAG_AMB.estudio)[1]}.`, `Lighting: ${(MAG_LIGHT[m.light]||MAG_LIGHT.suave)[1]}.`,
+    `Every printable surface is completely blank and ${col}, with no text, no letters, no logo, no graphics and no pattern, ready for a design to be applied.`,
+    `Photorealistic, sharp focus, realistic material texture, clean composition.`].filter(Boolean).join(" "); }
+async function mg(path,method,body){
+  const key=(S.mag.key||"").trim(); let res;
+  try{
+    if(DESK&&DESK.mag) res=await DESK.mag({url:MAGAPI+path,method:method||"GET",key,body});
+    else { const r=await fetch(MAGAPI+path,{method:method||"GET",headers:{"x-magnific-api-key":key,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}); res={status:r.status,json:await r.json().catch(()=>null)}; }
+  }catch(e){ throw new Error(DESK?"Sem conexão com o Magnific. Confira a internet.":"O Magnific só funciona no app instalado no Mac (o navegador bloqueia)."); }
+  const msg=res.json&&(res.json.message||res.json.detail||(res.json.error&&res.json.error.message));
+  if(res.status===401) throw new Error("O Magnific recusou a chave. Confira se copiou a chave inteira.");
+  if(res.status===402||res.status===403) throw new Error("O Magnific não liberou: confira se o seu plano tem créditos de API."+(msg?" ("+msg+")":""));
+  if(res.status===429) throw new Error("Muitos pedidos seguidos. Espere um minuto e tente de novo.");
+  if(res.status>=400) throw new Error("O Magnific respondeu com erro "+res.status+(msg?": "+msg:""));
+  return res.json||{};
+}
+async function mgFile(url){
+  if(DESK&&DESK.magFile) return DESK.magFile(url);
+  const b=await (await fetch(url)).blob(); return new Promise(ok=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.readAsDataURL(b); });
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function mgTask(endpoint,body,onTick){
+  let d=(await mg(endpoint,"POST",body)).data||{}; const t0=Date.now();
+  while(d.status!=="COMPLETED"){
+    if(d.status==="FAILED") throw new Error("O Magnific não conseguiu gerar essa imagem. Tente de novo.");
+    if(Date.now()-t0>8*60e3) throw new Error("O Magnific demorou demais. Tente de novo daqui a pouco.");
+    await sleep(3500); d=(await mg(`${endpoint}/${d.task_id}`,"GET")).data||d; onTick&&onTick(d);
+  }
+  return d.generated||[];
+}
+async function magConnect(){
+  const k=$("#mgKey").value.trim(); if(!k) return toast("Cole a chave da API do Magnific");
+  S.mag.key=k; const b=$("#mgConnect"); b.disabled=true; b.textContent="Conferindo…";
+  try{ await mg("/mystic?page=1&per_page=1","GET"); save(); toast("Magnific conectado"); }
+  catch(e){ if(/recusou/.test(e.message)) S.mag.key=""; save(); toast(e.message); }
+  render();
+}
+function magGenerate(){
+  const m=S.mag; if(m.preset==="free"&&!m.extra.trim()) return toast("Descreva a cena em Detalhes");
+  const prompt=magPrompt(), n=Math.max(1,Math.min(4,m.n||1)), dark=m.color==="black";
+  for(let i=0;i<n;i++){ const job={id:"j"+Date.now()+"-"+i,state:"run",label:"Enviando…",preset:m.preset,dark,prompt,ar:m.ar}; MAG.jobs.unshift(job);
+    mgTask("/mystic",{prompt,aspect_ratio:m.ar,resolution:m.res,model:m.model,creative_detailing:33,engine:"automatic",filter_nsfw:true},d=>{ job.label=d.status==="IN_PROGRESS"?"Gerando a cena…":"Na fila…"; magPaintJobs(); })
+      .then(urls=>{ if(!urls[0]) throw new Error("O Magnific não devolveu imagem"); job.url=urls[0]; job.state="ok";
+        m.recent=[{url:job.url,preset:job.preset,dark,ar:job.ar,at:new Date().toISOString()},...(m.recent||[])].slice(0,16); save(); })
+      .catch(e=>{ job.state="err"; job.label=e.message; })
+      .finally(()=>{ magPaintJobs(); if(MAG.jobs.every(j=>j.state!=="run")&&DESK&&document.hidden) DESK.notify({title:"Cenas do Magnific prontas",body:"Volte para a aba Mockups para escolher."}); });
+  }
+  magPaintJobs(); toast(n>1?`Gerando ${n} cenas…`:"Gerando a cena…");
+}
+function magJobsHTML(){
+  const jobs=MAG.jobs, rec=(S.mag.recent||[]).filter(r=>!jobs.some(j=>j.url===r.url));
+  const ratio=ar=>({standard_3_2:"3/2",widescreen_16_9:"16/9",square_1_1:"1/1",social_post_4_5:"4/5",portrait_2_3:"2/3",social_story_9_16:"9/16",classic_4_3:"4/3",traditional_3_4:"3/4"})[ar]||"3/2";
+  const item=(x,run)=>`<div class="mgres ${x.state||"ok"}" style="aspect-ratio:${ratio(x.ar)}">${x.url?`<img src="${esc(x.url)}" alt="" loading="lazy" onerror="this.closest('.mgres').remove()">`:""}
+    ${run?`<div class="mgwait"><span class="mgspin"></span><span>${esc(x.label)}</span></div>`:x.state==="err"?`<div class="mgwait err"><span>${esc(x.label)}</span><button class="btn ghost sm" data-mgdrop="${x.id}">ok</button></div>`
+      :`<div class="mgbar"><span class="fine">${esc((MAG_PRESETS[x.preset]||{}).name||"Cena")}</span><button class="btn sm" data-mguse="${esc(x.url)}" data-mgp="${x.preset}" data-mgd="${x.dark?1:""}">Usar esta cena</button></div>`}</div>`;
+  return (jobs.length?`<div class="mgresgrid">${jobs.map(j=>item(j,j.state==="run")).join("")}</div>`:`<div class="mgempty">${ico("image",28)}<b>As cenas aparecem aqui</b><span class="fine">Escolha o que vai na cena e clique em gerar. Leva de 20 segundos a 1 minuto.</span></div>`)
+    +(rec.length?`<h4 class="mgh">Geradas recentemente</h4><div class="mgresgrid sm">${rec.map(r=>item(r,false)).join("")}</div>`:"");
+}
+function magPaintJobs(){ const el=$("#mgJobs"); if(el) el.innerHTML=magJobsHTML(); }
+function renderMagGen(){
+  const m=S.mag, chips=(obj,key,lab)=>Object.entries(obj).map(([k,v])=>`<button class="chip ${m[key]===k?"on":""}" data-mgset="${key}:${k}">${esc(lab?lab(v):v)}</button>`).join("");
+  const head=`<div class="qbar"><button class="btn ghost" id="mgBack">${ico("arrowleft",14)}Mockups</button><b class="mgtitle">Gerar cena com Magnific</b><span style="flex:1"></span>${m.key?`<span class="fine">Conectado ao Magnific · <button class="link sm" id="mgOff">trocar chave</button></span>`:""}</div>`;
+  if(!m.key){ $("#content").innerHTML=head+`<div class="panel trp"><h3><span class="ic sm mgic">${ico("spark",15)}</span> Conectar o Magnific</h3>
+    <p class="fine" style="margin:0 0 12px">O Magnific cria a foto da cena com o objeto em branco. Depois o estúdio aplica a sua arte original por cima, com perspectiva, luz e sombra, então o logo nunca é redesenhado pela IA.</p>
+    <ol class="steps"><li>Abra <a class="link" href="https://magnific.com/api" target="_blank" rel="noopener">magnific.com/api</a> logado na sua conta e clique em <b>Get your API key</b>.</li>
+      <li>Copie a chave e cole abaixo. Não mande a chave para ninguém.</li><li>Clique em <b>Conectar</b>.</li></ol>
+    <div class="cinfo"><label><span>Chave da API</span><input id="mgKey" type="password" placeholder="Cole a chave aqui" autocomplete="off" spellcheck="false"></label></div>
+    <div class="row2"><button class="btn" id="mgConnect">${ico("spark",14)}Conectar</button></div>
+    <p class="fine" style="margin:10px 0 0">A chave fica só neste aparelho e não vai para a nuvem. Cada cena gerada e cada ampliação em 4K gastam créditos do seu plano Magnific.</p></div>`; return; }
+  $("#content").innerHTML=head+`<div class="mgwrap"><aside class="panel mgform">
+      <h4>O que vai na cena</h4><div class="mgchips">${chips(MAG_PRESETS,"preset",v=>v.name)}</div>
+      <h4>Cor do objeto</h4><div class="mgchips">${chips(MAG_COLOR,"color",v=>v[0])}</div>
+      ${m.color==="black"?`<p class="fine" style="margin:4px 0 0">Em objeto preto a arte clara fica melhor; a sombra da foto entra mais leve.</p>`:""}
+      <h4>Ambiente</h4><div class="mgchips">${chips(MAG_AMB,"amb",v=>v[0])}</div>
+      <h4>Luz</h4><div class="mgchips">${chips(MAG_LIGHT,"light",v=>v[0])}</div>
+      <h4>Detalhes ${m.preset==="free"?"":"(opcional)"}</h4><textarea id="mgExtra" rows="3" placeholder="${m.preset==="free"?"Descreva a cena. Ex.: um copo de café para viagem em branco sobre a mesa de um café":"Ex.: com uma planta ao lado e uma xícara de café, vista de cima"}">${esc(m.extra||"")}</textarea>
+      <h4>Formato</h4><div class="mgchips">${chips(MAG_AR,"ar")}</div>
+      <div class="mgrow"><label><span class="fine">Estilo da foto</span><select id="mgModel"><option value="realism" ${m.model==="realism"?"selected":""}>Realismo</option><option value="super_real" ${m.model==="super_real"?"selected":""}>Super real</option><option value="editorial_portraits" ${m.model==="editorial_portraits"?"selected":""}>Editorial</option></select></label>
+        <label><span class="fine">Resolução</span><select id="mgRes"><option value="2k" ${m.res!=="4k"?"selected":""}>2K</option><option value="4k" ${m.res==="4k"?"selected":""}>4K (gasta mais)</option></select></label>
+        <label><span class="fine">Opções</span><select id="mgN">${[1,2,3,4].map(n=>`<option ${m.n==n?"selected":""}>${n}</option>`).join("")}</select></label></div>
+      <button class="btn mggo" id="mgGo">${ico("spark",15)}Gerar ${m.n>1?m.n+" cenas":"cena"}</button>
+      <p class="fine" style="margin:8px 0 0">Gasta créditos do seu plano Magnific a cada cena. As cenas boas viram modelos na sua biblioteca e podem ser reusadas sem gastar de novo.</p>
+      <details class="mgprompt"><summary class="fine">Ver o pedido enviado</summary><p class="fine" id="mgPromptTxt">${esc(magPrompt())}</p></details>
+    </aside><section class="mgout" id="mgJobs">${magJobsHTML()}</section></div>`;
+}
+/* acha as áreas brancas da cena (o objeto em branco) e sugere os 4 cantos */
+function mkDetect(im,n){
+  const W=320, k=W/im.width, H=Math.max(1,Math.round(im.height*k)), c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(im,0,0,W,H);
+  const d=g.getImageData(0,0,W,H).data, L=new Float32Array(W*H), Sat=new Float32Array(W*H); let mx=0;
+  for(let i=0;i<W*H;i++){ const r=d[i*4]/255,gg=d[i*4+1]/255,b=d[i*4+2]/255,M=Math.max(r,gg,b),m=Math.min(r,gg,b); L[i]=(r+gg+b)/3; Sat[i]=M?(M-m)/M:0; if(L[i]>mx) mx=L[i]; }
+  const thr=mx*.82, mask=new Uint8Array(W*H); for(let i=0;i<W*H;i++) mask[i]=L[i]>=thr&&Sat[i]<.22?1:0;
+  const lab=new Int32Array(W*H), comps=[]; let id=0;
+  for(let s=0;s<W*H;s++){ if(!mask[s]||lab[s]) continue; id++; const st=[s]; lab[s]=id; const cp={n:0,tl:[1e9,0,0],br:[-1e9,0,0],tr:[-1e9,0,0],bl:[1e9,0,0],edge:0};
+    while(st.length){ const p=st.pop(), x=p%W, y=(p/W)|0; cp.n++; if(x===0||y===0||x===W-1||y===H-1) cp.edge++;
+      const a=x+y, b=x-y; if(a<cp.tl[0]) cp.tl=[a,x,y]; if(a>cp.br[0]) cp.br=[a,x,y]; if(b>cp.tr[0]) cp.tr=[b,x,y]; if(b<cp.bl[0]) cp.bl=[b,x,y];
+      for(const q of [p-1,p+1,p-W,p+W]){ if(q<0||q>=W*H) continue; if((q===p-1&&x===0)||(q===p+1&&x===W-1)) continue; if(mask[q]&&!lab[q]){ lab[q]=id; st.push(q); } } }
+    comps.push(cp); }
+  const min=W*H*.012, good=comps.filter(c=>c.n>=min&&c.edge<(W+H)*.25).sort((a,b)=>b.n-a.n).slice(0,n);
+  const out=good.map(c=>[c.tl,c.tr,c.br,c.bl].map(p=>[p[1]/k,p[2]/k]));
+  if(!out.length){ const w=im.width,h=im.height,m=.28; out.push([[w*m,h*m],[w*(1-m),h*m],[w*(1-m),h*(1-m)],[w*m,h*(1-m)]]); }
+  return out.sort((a,b)=>a[0][0]-b[0][0]);
+}
+async function magUse(url,preset,dark){
+  toast("Trazendo a cena para a biblioteca…");
+  try{
+    const u0=await mgFile(url), im0=await loadImg(u0); if(!im0) throw new Error();
+    const s=Math.min(1,3000/Math.max(im0.width,im0.height)), cv=document.createElement("canvas"); cv.width=Math.round(im0.width*s); cv.height=Math.round(im0.height*s); cv.getContext("2d").drawImage(im0,0,0,cv.width,cv.height);
+    const u=cv.toDataURL("image/jpeg",.93), im=await loadImg(u), id="mk"+Date.now(), baseId="mockbase:"+id; await IDB.set(baseId,u); MEDIA[baseId]=u;
+    const P=MAG_PRESETS[preset]||MAG_PRESETS.free, quads=mkDetect(im,P.areas||1);
+    S.mocks.unshift({id,name:P.name+" · Magnific",baseId,w:im.width,h:im.height,shade:dark?.2:.6,src:"magnific",areas:quads.map(pts=>({pts,fit:"contain",margin:.08,bg:"#FFFFFF",transp:true}))});
+    MAG.gen=false; MK.edit=id; MK.sel=0; MK.handles=true; save(); render();
+    toast(quads.length>1?`Achei ${quads.length} áreas. Confira os cantos e escolha a arte`:"Confira os 4 cantos e escolha a arte");
+  }catch(e){ toast("Não consegui baixar essa cena. Gere de novo."); }
+}
+async function magUpscale(){
+  if(MAG.busyUp) return; const b=$("#mkUp"); MAG.busyUp=true; if(b){ b.disabled=true; b.innerHTML=`<span class="mgspin sm"></span>Ampliando…`; }
+  try{
+    const {t,c:c0}=await mkOutput(); let c=c0; const lim=6e6;
+    if(c.width*c.height>lim){ const s=Math.sqrt(lim/(c.width*c.height)), r=document.createElement("canvas"); r.width=Math.round(c.width*s); r.height=Math.round(c.height*s); r.getContext("2d").drawImage(c,0,0,r.width,r.height); c=r; }
+    toast("Enviado ao Magnific. Leva por volta de 1 minuto…");
+    const urls=await mgTask("/image-upscaler-precision-v2",{image:c.toDataURL("image/jpeg",.95).split(",")[1],scale_factor:2,flavor:"photo",sharpen:7,smart_grain:5,ultra_detail:15},null);
+    const u=await mgFile(urls[0]), ext=(u.match(/^data:image\/(\w+)/)||[,"jpg"])[1].replace("jpeg","jpg");
+    const a=document.createElement("a"); a.href=u; a.download=`mockup-${(t.name||"ogura").replace(/[^\w-]+/g,"-").toLowerCase()}-4k.${ext}`; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),400);
+    toast("Mockup em alta resolução exportado"); if(DESK&&document.hidden) DESK.notify({title:"Mockup em 4K pronto",body:t.name});
+  }catch(e){ toast(e.message||"Não consegui ampliar"); }
+  MAG.busyUp=false; const b2=$("#mkUp"); if(b2){ b2.disabled=false; b2.innerHTML=`${ico("spark",14)}Exportar em 4K`; }
+}
+document.addEventListener("click",e=>{
+  const x=e.target.closest("[data-mgset],[data-mguse],[data-mgdrop],#mgGo,#mgBack,#mgOff,#mgConnect,#mkGen,#mkUp"); if(!x) return;
+  if(x.dataset.mgset){ const [k,v]=x.dataset.mgset.split(":"); S.mag[k]=v; if(k==="preset"&&MAG_PRESETS[v]) S.mag.ar=MAG_PRESETS[v].ar; save(); const y=$("#content").scrollTop; renderMagGen(); $("#content").scrollTop=y; return; }
+  if(x.dataset.mguse) return magUse(x.dataset.mguse,x.dataset.mgp,!!x.dataset.mgd);
+  if(x.dataset.mgdrop){ MAG.jobs=MAG.jobs.filter(j=>j.id!==x.dataset.mgdrop); return magPaintJobs(); }
+  if(x.id==="mgGo") return magGenerate();
+  if(x.id==="mgBack"){ MAG.gen=false; return render(); }
+  if(x.id==="mgOff"){ S.mag.key=""; save(); return render(); }
+  if(x.id==="mgConnect") return magConnect();
+  if(x.id==="mkGen"){ MAG.gen=true; MK.edit=null; return render(); }
+  if(x.id==="mkUp") return magUpscale();
+});
+document.addEventListener("input",e=>{ if(e.target.id==="mgExtra"){ S.mag.extra=e.target.value; clearTimeout(MAG.t); MAG.t=setTimeout(save,400); const p=$("#mgPromptTxt"); if(p) p.textContent=magPrompt(); } });
+document.addEventListener("change",e=>{ const id=e.target.id; if(id==="mgModel"||id==="mgRes"||id==="mgN"){ S.mag[{mgModel:"model",mgRes:"res",mgN:"n"}[id]]=id==="mgN"?+e.target.value:e.target.value; save(); if(id==="mgN") renderMagGen(); } });
 
 /* ---------- Cronômetro ---------- */
 function stopTimer(){
