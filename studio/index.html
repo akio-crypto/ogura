@@ -1256,10 +1256,7 @@ tbody tr[data-q]{cursor:pointer}
 :root[data-tone="d1"] .card{background:#28282B;border:1px solid #303034;border-radius:14px;padding:14px 15px;margin-bottom:12px}
 :root[data-tone="d1"] .card:hover{border-color:#4A4A50}
 :root[data-tone="d1"] .card .title{font-size:16px;font-weight:600;letter-spacing:-.01em}
-:root[data-tone="d1"] .stages{gap:6px}
-:root[data-tone="d1"] .stages i{height:5px;border-radius:3px;background:#3A3A3F}
-:root[data-tone="d1"] .col .stages i.on,:root[data-tone="d1"] .col .stages i.cur{background:var(--cc)}
-:root[data-tone="d1"] .col .stages i.on{opacity:.55}
+:root[data-tone="d1"] .pbar{background:#3A3A3F;height:6px}
 :root[data-tone="d1"] .prio{border-radius:4px;padding:1px 7px}
 :root[data-tone="d1"] .playbtn{background:#313135;border-color:#3A3A3F}
 :root[data-tone="d1"] .drawer{background:#232326;border-left:1px solid #303034}
@@ -1288,6 +1285,61 @@ tbody tr[data-q]{cursor:pointer}
 .ccsw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--paper) inset}
 .ccrow input[type=color]{width:40px;height:30px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--sunk);cursor:pointer}
 .ccrow .ccreset{font-size:12px;color:var(--ink3);background:none;border:0;text-decoration:underline;cursor:pointer}
+/* ===== 5.4: barra de progresso, prazo que esquenta, compacto, miniatura, lote ===== */
+.pbar{position:relative;height:5px;border-radius:99px;background:var(--line);margin-top:11px;overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:var(--cc,var(--hanko));transition:width .9s cubic-bezier(.22,1,.36,1)}
+.col[data-col=todo] .pbar i{background:var(--ink3)}
+.card.done .pbar i{background:var(--ok)}
+.col[data-col=doing] .pbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);background-size:60% 100%;background-repeat:no-repeat;animation:pbShine 2.2s ease-in-out infinite}
+@keyframes pbShine{from{background-position:-60% 0}to{background-position:160% 0}}
+.pbrow{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11px;color:var(--ink3)}
+:root .board .card.dl1{border-color:color-mix(in srgb,var(--warn) 60%,var(--line))}
+:root .board .card.dl0{border-color:#F07A2A;box-shadow:0 0 0 1px color-mix(in srgb,#F07A2A 45%,transparent),0 8px 22px -12px color-mix(in srgb,#F07A2A 70%,transparent)}
+:root .board .card.dlx{border-color:var(--hanko);box-shadow:0 0 0 1px var(--hanko),0 10px 26px -12px color-mix(in srgb,var(--hanko) 75%,transparent)}
+.dlchip{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px}
+.dl1 .dlchip{background:var(--warn-soft);color:var(--warn)}
+.dl0 .dlchip{background:color-mix(in srgb,#F07A2A 18%,transparent);color:#F07A2A}
+.dlx .dlchip{background:var(--hanko);color:#fff}
+/* miniatura da arte (Trello) */
+.card .thumb{margin:-11px -12px 10px;aspect-ratio:16/10;background:var(--sunk);overflow:hidden;display:none}
+.card .thumb.ok{display:block}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+.card .thumb.ok img{opacity:1}
+:root[data-tone="d1"] .card .thumb{margin:-14px -15px 12px}
+.dthumb{display:none;margin:0 0 16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--sunk)}
+.dthumb.ok{display:block}
+.dthumb img{width:100%;max-height:340px;object-fit:contain;display:block}
+/* modo compacto */
+.board.compact .card{padding:8px 10px 10px;margin-bottom:6px}
+:root[data-tone="d1"] .board.compact .card{padding:9px 11px 11px;margin-bottom:8px}
+.card .cline{display:flex;align-items:center;gap:7px;font-size:13px;min-width:0}
+.card .cline .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.card .cline .ct{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.card .cline .ct small{color:var(--ink3);font-weight:500;margin-right:4px}
+.card .cline .cd{flex:none;font-size:11.5px;color:var(--ink3)}
+.card .cline .cd.late{color:var(--hanko);font-weight:700}
+.board.compact .pbar{height:3px;margin-top:8px}
+.card.done .cline .ct{color:var(--ink3);text-decoration:line-through}
+/* animações */
+.card.landed{animation:cardLand .7s cubic-bezier(.2,1.3,.35,1)}
+@keyframes cardLand{0%{transform:translateY(-10px) scale(.94);opacity:.2}60%{transform:translateY(2px) scale(1.015);opacity:1}100%{transform:none}}
+.board .card{transition:transform .25s ease,border-color .2s,box-shadow .25s}
+.board .card:hover{transform:translateY(-2px)}
+.board .card.dragging{opacity:.45;transform:rotate(-1.5deg) scale(.98)}
+/* teclado e seleção em lote */
+.board .card.kb{outline:2px solid var(--ink);outline-offset:2px}
+.board .card.bsel{outline:2px solid var(--hanko);outline-offset:2px}
+.board .card.bsel::after{content:"✓";position:absolute;left:8px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--hanko);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;z-index:3}
+#bbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:max-content;justify-content:center;max-width:calc(100vw - 32px);
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);animation:bbIn .35s cubic-bezier(.2,1.3,.35,1)}
+@keyframes bbIn{from{transform:translate(-50%,20px);opacity:0}}
+#bbar b{font-size:13px;margin-right:4px}
+#bbar .bbsep{width:1px;height:22px;background:var(--line)}
+#bbar select,#bbar input{font:inherit;font-size:12.5px;background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+#kbHelp{position:fixed;right:20px;bottom:20px;z-index:59;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12.5px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);max-width:280px}
+#kbHelp kbd{display:inline-block;min-width:20px;text-align:center;font:600 11px ui-monospace,monospace;background:var(--sunk);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;margin-right:6px}
+#kbHelp div{margin:5px 0;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.pbar i{transition:none}.card.landed,.col[data-col=doing] .pbar i::after{animation:none}}
 @media (prefers-reduced-motion:reduce){#app{transition:none}}
 </style>
 </head>
@@ -1565,15 +1617,26 @@ function render(){
   if(S.page==="prompts") return renderPrompts();
   if(S.page==="archived") return renderArchived();
   $("#filters").innerHTML=(S.tasks.some(t=>t.archived)?`<button class="chip ${S.showArch?"on":""}" id="archShowBtn" title="Mostrar tarefas arquivadas">${ico("layers",12)} Arquivadas</button>`:"")+`<span class="fine">Prioridade</span>`+Object.entries(PRIO).map(([k,v])=>`<button class="chip ${S.prio===k?"on":""}" data-prio="${k}">${v}</button>`).join("")
-    +(S.client||S.prio||S.q?`<button class="chip" data-clear>Limpar filtros</button>`:"");
+    +(S.client||S.prio||S.q?`<button class="chip" data-clear>Limpar filtros</button>`:"")
+    +(S.view==="board"?`<span style="flex:1"></span><button class="chip ${S.compact?"on":""}" id="compactBtn" title="Cards de uma linha só">${ico("list",12)} Compacto</button><button class="chip" id="kbHelpBtn" title="Atalhos do teclado">⌨︎ Atalhos</button>`:"");
   const list=visible();
   if(S.view==="board") renderBoard(list); else if(S.view==="list") renderList(list); else renderCalendar(list);
   if(S.client) $("#content").insertAdjacentHTML("afterbegin",clientHeader(S.client));
 }
 
+const PB={}, ST_PCT={todo:8,doing:32,review:58,adjust:78,done:100};
+function taskPct(t){ return t.status==="done"?100:Math.max(ST_PCT[t.status]||0,Math.round((t.stage||0)/4*90)); }
+function dlClass(t){ if(t.status==="done"||!t.due||t.archived) return ""; if(isLate(t)) return "dlx"; if(t.due===todayISO()) return "dl0"; if(t.due===d(1)) return "dl1"; return ""; }
+function dlChip(c){ return c==="dlx"?`<span class="dlchip">Atrasada</span>`:c==="dl0"?`<span class="dlchip">Hoje</span>`:c==="dl1"?`<span class="dlchip">Amanhã</span>`:""; }
+function pbarHTML(t){ const p=taskPct(t), from=PB[t.id]!=null?PB[t.id]:p; return `<div class="pbar" title="${p}% · Etapa: ${STAGES[t.stage]}"><i style="width:${from}%" data-pb="${t.id}" data-p="${p}"></i></div>`; }
+function cardCls(t){ const c=dlClass(t); return [t.status==="done"?"done":"",c,S.landed==t.id?"landed":"",S.kb==t.id?"kb":"",BS.has(String(t.id))?"bsel":""].filter(Boolean).join(" "); }
 function cardHTML(t){
+  if(S.compact){ const c=dlClass(t);
+    return `<div class="card ${cardCls(t)}" ${TOUCH?"":'draggable="true"'} data-id="${t.id}" title="${esc(cName(t.client))}: ${esc(t.title)}">
+    <div class="cline"><span class="dot" style="background:${cCol(t.client)}"></span><span class="ct">${esc(t.title)}</span>${dlChip(c)||`<span class="cd ${isLate(t)?"late":""}">${fmt(t.due)}</span>`}</div>${pbarHTML(t)}</div>`; }
   const done=t.check.filter(c=>c.ok).length, tot=t.check.length, run=running(t), ap=t.approval;
-  return `<div class="card ${t.status==="done"?"done":""}" ${TOUCH?"":'draggable="true"'} data-id="${t.id}">
+  return `<div class="card ${cardCls(t)}" ${TOUCH?"":'draggable="true"'} data-id="${t.id}">
+    ${t.trThumb?`<div class="thumb"><img data-th="${t.id}" alt="" draggable="false"></div>`:""}
     ${t.status==="done"?`<div class="stamp ${S.justDone===t.id?"anim":""}" aria-label="Concluída">完</div>`
       :`<button class="playbtn ${run?"run":""}" data-play="${t.id}" aria-label="${run?"Pausar":"Iniciar"} cronômetro" title="${run?"Pausar":"Iniciar"} cronômetro">${ico(run?"pause":"play",12)}</button>`}
     <span class="tag"><span class="dot" style="background:${cCol(t.client)}"></span>${cName(t.client)}</span>
@@ -1592,8 +1655,8 @@ function cardHTML(t){
       ${t.files.length?`<span class="badge">${ico("clip",11)}${t.files.length}</span>`:""}
       ${trBadge(t)}
     </div>`:""}
-    <div class="stages" title="Etapa: ${STAGES[t.stage]}">${STAGES.map((s,i)=>`<i class="${i<t.stage?"on":i===t.stage?"cur":""}"></i>`).join("")}</div>
-    <div class="stagelbl">${STAGES[t.stage]}</div>
+    ${pbarHTML(t)}
+    <div class="pbrow"><span>${STAGES[t.stage]}</span>${dlChip(dlClass(t))}</div>
   </div>`;
 }
 
@@ -1601,14 +1664,14 @@ function renderBoard(list){
   const prevX=document.querySelector(".board")?.scrollLeft||0;
   const late=list.filter(isLate).length, today=list.filter(t=>t.due===todayISO()&&t.status!=="done").length;
   $("#content").innerHTML=`${S.client?"":`<div class="today"><div class="greet"><b>${greeting()}${firstName()?", "+esc(firstName()):""}.</b> ${today?`${today} para hoje`:"Nada para hoje"}${late?`, <span class="late">${late} atrasada${late>1?"s":""}</span>`:""}. ${TOUCH?"Segure um cartão e arraste para mudar de coluna.":"Arraste os cartões entre as colunas."}</div></div>`}
-  <div class="board">${COLS.map(([k,label])=>{
+  <div class="board ${S.compact?"compact":""}">${COLS.map(([k,label])=>{
     const items=list.filter(t=>t.status===k);
     return `<div class="col" data-col="${k}"><div class="colhead">${label} <span class="n">${items.length}</span>${k==="done"?`<button class="colarch" id="archOldBtn" title="Arquivar as concluídas há mais de 30 dias" aria-label="Arquivar concluídas antigas">${ico("layers",13)}</button>`:""}<button class="add" data-addcol="${k}" aria-label="Adicionar em ${label}">+</button></div>
       ${k==="todo"&&S.client?infoCardHTML(S.client):""}${items.map(cardHTML).join("")||`<p class="fine" style="padding:4px">Solte um cartão aqui.</p>`}</div>`;
   }).join("")}</div>`;
-  S.justDone=null;
+  S.justDone=null; S.landed=null;
   const nb=document.querySelector(".board"); if(nb) nb.scrollLeft=prevX;
-  bindDrag();
+  bindDrag(); pbAnim(); thumbFill(); bbPaint();
 }
 
 function greeting(){ const h=new Date().getHours(); return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; }
@@ -1634,6 +1697,7 @@ function setStatus(t,st,quiet){
   t.status=st; t.stAt=todayISO();
   if(st==="done"){ S.justDone=t.id; t.doneAt=todayISO(); if(running(t)) stopTimer(); if(!quiet) toast("Tarefa concluída"); }
   if(quiet) return;
+  S.landed=t.id;
   save(); render();
 }
 
@@ -2893,8 +2957,8 @@ async function trSync(manual,only){
     const AF="fields=data,date,idMemberCreator&memberCreator_fields=fullName,initials,username";
     if(only){
       for(const t of tasks){
-        try{ const c=await tr(`/cards/${t.trelloId}?fields=idList,idBoard,name,closed&list=true&list_fields=name&actions=commentCard&actions_limit=200&action_${AF.replace("&memberCreator_fields","&action_memberCreator_fields")}`);
-          const acts=c.actions||[]; if(trApply(t,c,c.list&&c.list.name,acts,acts.length<200,ev)) ch=true; }
+        try{ const c=await tr(`/cards/${t.trelloId}?fields=idList,idBoard,name,closed,idAttachmentCover&attachments=true&attachment_fields=id,mimeType,previews,url,isUpload,date&list=true&list_fields=name&actions=commentCard&actions_limit=200&action_${AF.replace("&memberCreator_fields","&action_memberCreator_fields")}`);
+          const acts=c.actions||[]; if(trApply(t,c,c.list&&c.list.name,acts,acts.length<200,ev)) ch=true; if(trThumbSet(t,c)) ch=true; }
         catch(e){ if(manual) throw e; }
       }
     } else {
@@ -2903,13 +2967,14 @@ async function trSync(manual,only){
       T.lists=T.lists||{};
       for(const bid of boards){
         let lists,cards,acts;
-        try{ [lists,cards,acts]=await Promise.all([tr(`/boards/${bid}/lists?filter=all&fields=name`),tr(`/boards/${bid}/cards?filter=open&fields=idList,idBoard,name`),tr(`/boards/${bid}/actions?filter=commentCard&limit=500&${AF}`)]); }
+        try{ [lists,cards,acts]=await Promise.all([tr(`/boards/${bid}/lists?filter=all&fields=name`),tr(`/boards/${bid}/cards?filter=open&fields=idList,idBoard,name,idAttachmentCover&attachments=true&attachment_fields=id,mimeType,previews,url,isUpload,date`),tr(`/boards/${bid}/actions?filter=commentCard&limit=500&${AF}`)]); }
         catch(e){ TRS.err=e.message; continue; }
         T.lists[bid]=lists.map(l=>({id:l.id,name:l.name}));
         const lname=id=>(lists.find(l=>l.id===id)||{}).name||"", cmap=new Map(cards.map(c=>[c.id,c])), complete=acts.length<500;
         const byCard={}; acts.forEach(a=>{ const id=a.data&&a.data.card&&a.data.card.id; if(id) (byCard[id]=byCard[id]||[]).push(a); });
         tasks.filter(t=>t.trBoard===bid).forEach(t=>{ const c=cmap.get(t.trelloId);
-          if(trApply(t,c||null,c?lname(c.idList):"",c||complete?(byCard[t.trelloId]||[]):null,complete,ev)) ch=true; });
+          if(trApply(t,c||null,c?lname(c.idList):"",c||complete?(byCard[t.trelloId]||[]):null,complete,ev)) ch=true;
+          if(c&&trThumbSet(t,c)) ch=true; });
       }
     }
     T.lastSync=new Date().toISOString();
@@ -4485,7 +4550,7 @@ function openTask(id){
       <div class="sec"><b>Etapa</b>
         <div class="stepper">${STAGES.map((s,i)=>`<button data-stage="${i}" class="${i<t.stage?"past":i===t.stage?"cur":""}">${s}</button>`).join("")}</div>
         <div class="row2"><span class="fine">Rodadas de ajuste</span><button class="iconbtn sm" data-round="-1" aria-label="Menos uma rodada">−</button><b>${t.rounds}</b><button class="iconbtn sm" data-round="1" aria-label="Mais uma rodada">+</button></div></div>
-      ${foldHTML(t)}${padTaskHTML(t)}${trCommentsHTML(t)}
+      ${t.trThumb?`<div class="dthumb"><img data-th="${t.id}" alt="Arte do card no Trello"></div>`:""}${foldHTML(t)}${padTaskHTML(t)}${trCommentsHTML(t)}
       <div class="field"><label>Status</label><select id="fStatus">${COLS.map(([k,l])=>`<option value="${k}" ${t.status===k?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="field"><label>Cliente</label><select id="fClient">${[...actClients(),...(isArch(t.client)?[t.client]:[])].map(c=>`<option ${t.client===c?"selected":""} value="${esc(c)}">${esc(c)}${isArch(c)?" (arquivado)":""}</option>`).join("")}</select></div>
       <div class="field"><label>Prioridade</label><select id="fPrio">${Object.entries(PRIO).map(([k,v])=>`<option value="${k}" ${t.prio===k?"selected":""}>${v}</option>`).join("")}</select></div>
@@ -4964,6 +5029,84 @@ document.addEventListener("keydown",e=>{
   if(e.key==="n" && !MB && !e.target.isContentEditable && !e.target.closest("input,textarea,select") && !S.openId) newTask();
 });
 
+const _v54Open=openTask; openTask=function(id){ const h=$("#kbHelp"); if(h) h.remove(); _v54Open(id); try{ thumbFill(); }catch(e){} };
+/* ===== 5.4: barra animada, miniaturas do Trello, compacto, teclado e lote ===== */
+try{ S.compact=localStorage.getItem("ogura.compact")==="1"; }catch(e){ S.compact=false; }
+const BS=new Set();
+function pbAnim(){ const els=[...document.querySelectorAll(".pbar i[data-p]")]; if(!els.length) return;
+  void document.body.offsetWidth;
+  requestAnimationFrame(()=>els.forEach(i=>{ i.style.width=i.dataset.p+"%"; PB[i.dataset.pb]=+i.dataset.p; })); }
+function trThumbOf(c){ const atts=(c&&c.attachments)||[]; if(!atts.length) return null;
+  const isImg=a=>(a.previews&&a.previews.length)||/^image\//.test(a.mimeType||"");
+  const a=atts.find(x=>x.id===c.idAttachmentCover&&isImg(x))||atts.filter(isImg).sort((x,y)=>(y.date||"")>(x.date||"")?1:-1)[0]; if(!a) return null;
+  const pv=(a.previews||[]).filter(p=>p.url&&p.width).sort((x,y)=>x.width-y.width), pr=pv.find(p=>p.width>=480)||pv[pv.length-1];
+  const u=pr?pr.url:(/^image\//.test(a.mimeType||"")?a.url:""); if(!u) return null;
+  return {u,up:!!a.isUpload}; }
+function trThumbSet(t,c){ const th=trThumbOf(c), cur=t.trThumb?t.trThumb.u:""; if((th?th.u:"")===cur) return false; if(th) t.trThumb=th; else delete t.trThumb; return true; }
+const THC={mem:{},db:null,busy:{}};
+function thDB(){ return THC.db||(THC.db=new Promise((res,rej)=>{ const r=indexedDB.open("ogura-thumbs",1); r.onupgradeneeded=()=>r.result.createObjectStore("t"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); }
+async function thGet(k){ try{ const db=await thDB(); return await new Promise(res=>{ const q=db.transaction("t").objectStore("t").get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }); }catch(e){ return null; } }
+async function thPut(k,v){ try{ const db=await thDB(); db.transaction("t","readwrite").objectStore("t").put(v,k); }catch(e){} }
+async function thLoad(th){ const k=th.u; if(THC.mem[k]) return THC.mem[k]; if(!th.up) return THC.mem[k]=k;
+  if(THC.busy[k]) return THC.busy[k];
+  return THC.busy[k]=(async()=>{ let v=await thGet(k);
+    if(!v){ const T=S.trello||{}; if(!T.key||!T.token) return "x";
+      try{ if(DESK&&DESK.trImg) v=await DESK.trImg({url:k,key:T.key,token:T.token});
+        else { const r=await fetch(k,{headers:{Authorization:`OAuth oauth_consumer_key="${T.key}", oauth_token="${T.token}"`}}); if(!r.ok) throw 0; const b=await r.blob(); v=await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.readAsDataURL(b); }); }
+      }catch(e){ v=null; }
+      if(v) thPut(k,v); }
+    return THC.mem[k]=v||"x"; })(); }
+function thumbFill(){ document.querySelectorAll("img[data-th]").forEach(img=>{ if(img.src) return; const t=S.tasks.find(x=>x.id==img.dataset.th); if(!t||!t.trThumb) return;
+  thLoad(t.trThumb).then(v=>{ if(v&&v!=="x"){ img.onload=()=>img.parentElement.classList.add("ok"); img.onerror=()=>{ THC.mem[t.trThumb.u]="x"; }; img.src=v; } }); }); }
+/* seleção em lote */
+function bbPaint(){ let b=$("#bbar"); const ids=[...BS].filter(id=>S.tasks.some(t=>String(t.id)===id)); if(ids.length!==BS.size){ BS.clear(); ids.forEach(i=>BS.add(i)); }
+  if(!BS.size||S.view!=="board"||!["tasks"].includes(S.page)){ if(b) b.remove(); return; }
+  const html=`<b>${BS.size} selecionada${BS.size>1?"s":""}</b><span class="bbsep"></span>
+    <select id="bbMove" aria-label="Mover para"><option value="">Mover para…</option>${COLS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select>
+    <label class="fine" style="display:flex;align-items:center;gap:6px">Prazo <input type="date" id="bbDue"></label>
+    <select id="bbPrio" aria-label="Prioridade"><option value="">Prioridade…</option>${Object.entries(PRIO).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+    <button class="btn ghost sm" id="bbArch">${ico("layers",13)} Arquivar</button><button class="btn ghost sm" id="bbClear">Limpar</button>`;
+  if(!b){ b=document.createElement("div"); b.id="bbar"; document.body.appendChild(b); } b.innerHTML=html; }
+function bbTasks(){ return S.tasks.filter(t=>BS.has(String(t.id))); }
+function bbDone(msg){ save(); render(); if(msg) toast(msg); }
+document.addEventListener("click",e=>{ const c=e.target.closest(".board .card"); if(!c||e.target.closest("[data-play]")) return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||BS.size){ e.preventDefault(); e.stopPropagation(); const id=String(c.dataset.id); BS.has(id)?BS.delete(id):BS.add(id); c.classList.toggle("bsel",BS.has(id)); bbPaint(); } },true);
+document.addEventListener("click",e=>{ const el=e.target.closest("#bbArch,#bbClear,#compactBtn,#kbHelpBtn,#kbHelp"); if(!el) return;
+  if(el.id==="bbClear"){ BS.clear(); document.querySelectorAll(".card.bsel").forEach(x=>x.classList.remove("bsel")); return bbPaint(); }
+  if(el.id==="bbArch"){ const ts=bbTasks(), now=new Date().toISOString(); ts.forEach(t=>{ if(running(t)) stopTimer(); t.archived=now; }); BS.clear(); return bbDone(`${ts.length} tarefa${ts.length>1?"s":""} arquivada${ts.length>1?"s":""}`); }
+  if(el.id==="compactBtn"){ S.compact=!S.compact; try{ localStorage.setItem("ogura.compact",S.compact?"1":"0"); }catch(x){} return render(); }
+  if(el.id==="kbHelpBtn"){ kbHelp(); return; }
+  if(el.id==="kbHelp"){ el.remove(); } });
+document.addEventListener("change",e=>{ const el=e.target; if(!el.closest||!el.closest("#bbar")) return; const ts=bbTasks(); if(!ts.length||!el.value) return;
+  if(el.id==="bbMove"){ ts.forEach(t=>setStatus(t,el.value,true)); S.landed=null; BS.clear(); return bbDone(`${ts.length} movida${ts.length>1?"s":""} para ${colName(el.value)}`); }
+  if(el.id==="bbDue"){ ts.forEach(t=>t.due=el.value); return bbDone(`Prazo de ${ts.length} tarefa${ts.length>1?"s":""} mudou para ${fmt(el.value)}`); }
+  if(el.id==="bbPrio"){ ts.forEach(t=>t.prio=el.value); return bbDone(`Prioridade de ${ts.length} tarefa${ts.length>1?"s":""}: ${PRIO[el.value]}`); } });
+/* atalhos do teclado no quadro */
+function kbHelp(){ const o=$("#kbHelp"); if(o){ o.remove(); return; } const h=document.createElement("div"); h.id="kbHelp"; h.title="Clique para fechar";
+  h.innerHTML=`<b>Atalhos do quadro</b><div><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>andar entre os cards</div><div><kbd>1</kbd>a <kbd>5</kbd> mover para a coluna</div><div><kbd>E</kbd>ou <kbd>Enter</kbd> abrir o card</div><div><kbd>Espaço</kbd>iniciar ou pausar o cronômetro</div><div><kbd>X</kbd>marcar para ação em lote</div><div><kbd>⌘</kbd>+ clique também marca vários</div><div><kbd>Esc</kbd>limpar seleção</div><div><kbd>N</kbd>nova tarefa · <kbd>⌘K</kbd> buscar</div>`;
+  document.body.appendChild(h); }
+function kbGrid(){ return [...document.querySelectorAll(".board .col")].map(c=>[...c.querySelectorAll(".card[data-id]")].map(x=>x.dataset.id)); }
+function kbShow(){ document.querySelectorAll(".board .card.kb").forEach(x=>x.classList.remove("kb")); const c=S.kb&&document.querySelector(`.board .card[data-id="${S.kb}"]`); if(c){ c.classList.add("kb"); c.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"}); } }
+document.addEventListener("keydown",e=>{
+  if(S.page!=="tasks"||S.view!=="board"||S.openId||MB||$("#qk")||e.metaKey||e.ctrlKey||e.altKey) return;
+  const a=document.activeElement; if(a&&(a.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(a.tagName))) return;
+  const g=kbGrid(); if(!g.some(c=>c.length)) return;
+  let ci=g.findIndex(c=>c.includes(String(S.kb))), ri=ci>=0?g[ci].indexOf(String(S.kb)):-1;
+  const pick=(c,r)=>{ S.kb=g[c][Math.max(0,Math.min(r,g[c].length-1))]; kbShow(); };
+  const k=e.key;
+  if(/^Arrow/.test(k)){ e.preventDefault();
+    if(ci<0){ const f=g.findIndex(c=>c.length); return pick(f,0); }
+    if(k==="ArrowDown") return pick(ci,ri+1); if(k==="ArrowUp") return pick(ci,ri-1);
+    const dir=k==="ArrowRight"?1:-1; for(let j=ci+dir;j>=0&&j<g.length;j+=dir) if(g[j].length) return pick(j,ri); return; }
+  if(k==="Escape"){ if(BS.size){ BS.clear(); render(); } else if(S.kb){ S.kb=null; kbShow(); } const h=$("#kbHelp"); if(h) h.remove(); return; }
+  if(k==="?"){ e.preventDefault(); return kbHelp(); }
+  if(!S.kb||ci<0) return;
+  const t=S.tasks.find(x=>x.id==S.kb); if(!t) return;
+  if(/^[1-5]$/.test(k)){ e.preventDefault(); const st=COLS[+k-1][0]; if(st!==t.status){ setStatus(t,st); toast(`${t.title} → ${colName(st)}`); kbShow(); } return; }
+  if(k==="e"||k==="E"||k==="Enter"){ e.preventDefault(); return openTask(t.id); }
+  if(k===" "){ e.preventDefault(); toggleTimer(String(t.id)); return; }
+  if(k==="x"||k==="X"){ e.preventDefault(); const id=String(t.id); BS.has(id)?BS.delete(id):BS.add(id); const c=document.querySelector(`.board .card[data-id="${id}"]`); if(c) c.classList.toggle("bsel",BS.has(id)); bbPaint(); }
+});
 /* Entrar direto se já logado (no fim, depois de tudo carregado) */
 enter();
 </script>
